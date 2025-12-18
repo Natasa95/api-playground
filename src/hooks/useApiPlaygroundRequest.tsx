@@ -91,8 +91,6 @@ const useApiPlaygroundRequest = () => {
       setStage("SENDING");
 
       // Toggle between real network requests and a mocked API.
-      // mockFetch simulates latency, errors and supports AbortSignal
-      // so the request pipeline behaves the same as with fetch.
       const responsePromise = fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },

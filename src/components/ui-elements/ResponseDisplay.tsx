@@ -23,9 +23,13 @@ const ResponseDisplay: React.FC<ResponseDisplayProps> = ({ responseData }) => {
         <span className="font-medium">{`${responseData.reponseTime.toFixed(2)}ms`}</span>
       </p>
       <h3 className="mb-2 lg:text-m text-lg font-medium">Response body</h3>
-      <div className="bg-black/20 border border-gray-300 rounded-lg p-2 w-xs md:w-2xl overflow-scroll max-h-86 md:max-h-96">
-        <pre className="text-xs">{responseData.data}</pre>
-      </div>
+      {responseData.data ? (
+        <div className="bg-black/20 border border-gray-300 rounded-lg p-2 w-xs md:w-2xl overflow-scroll max-h-86 md:max-h-96">
+          <pre className="text-xs">{responseData.data}</pre>
+        </div>
+      ) : (
+        <i className="text-gray-300">No response data.</i>
+      )}
     </div>
   );
 };
