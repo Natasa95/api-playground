@@ -1,10 +1,13 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import ApiPlayground from './api-playground/ApiPlayground.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import ApiPlayground from "@api-playground/ApiPlayground.tsx";
+import ApiPlaygroundContextProvider from "@context/ApiPlaygroundContextProvider.tsx";
+import "./index.css";
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <ApiPlayground />
-  </StrictMode>,
-)
+    <ApiPlaygroundContextProvider>
+      <ApiPlayground />
+    </ApiPlaygroundContextProvider>
+  </StrictMode>
+);

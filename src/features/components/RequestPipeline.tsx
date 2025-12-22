@@ -1,6 +1,6 @@
-import React from "react";
-import type { Stage } from "../types/api";
-import PipelineIndicator from "./ui-elements/PipelineIndicator";
+import type { Stage } from "@app-types/api";
+import { PipelineIndicator } from "@ui-components";
+import { useApiPlayground } from "@hooks/useApiPlayground";
 
 type Step = { id: Stage; label: string; description: string };
 
@@ -12,17 +12,13 @@ const STEPS: Step[] = [
   { id: "ERROR", label: "Error", description: "Failed or timed out" },
 ];
 
-interface RequestPipelineProps {
-  stage: Stage;
-  cancelledMessage?: string | undefined;
-}
-
-const RequestPipeline: React.FC<RequestPipelineProps> = ({ stage, cancelledMessage }) => {
+const RequestPipeline = () => {
+  const { stage, message: cancelledMessage } = useApiPlayground(); 
   const currentIdx = STEPS.findIndex((step) => step.id === stage);
 
   return (
     <div>
-      <div className="flex flex-col gap-6 md:gap-3 md:flex-row items-start">
+      <div className="flex flex-col gap-6 lg:gap-3 lg:flex-row items-start">
         {STEPS.map((step, idx) => {
           const isActive = step.id === stage;
           const isDone = idx < currentIdx && !(stage === "ERROR" && step.id === "SUCCESS");

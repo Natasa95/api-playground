@@ -1,6 +1,6 @@
 import React from "react";
-import type { ResponseData } from "../../types/api";
-import { STATUS_LABELS } from "../../constants/http";
+import type { ResponseData } from "@app-types/api";
+import { STATUS_LABELS } from "@constants/http";
 
 interface ResponseDisplayProps {
   responseData: ResponseData | null;
@@ -20,7 +20,7 @@ const ResponseDisplay: React.FC<ResponseDisplayProps> = ({ responseData }) => {
       </p>
       <p className="mt-2 mb-4 text-indigo-300">
         👉 Completed in:&nbsp;
-        <span className="font-medium">{`${responseData.reponseTime.toFixed(2)}ms`}</span>
+        <span className="font-medium">{`${responseData.responseTime.toFixed(2)}ms`}</span>
       </p>
       <h3 className="mb-2 lg:text-m text-lg font-medium">Response body</h3>
       {responseData.data ? (

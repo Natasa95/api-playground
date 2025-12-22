@@ -1,3 +1,17 @@
+/**
+ * Simulates an API request with optional delay, failure and cancellation support.
+ *
+ * Useful for testing request lifecycle states (loading, success, error, abort)
+ * without making real network calls.
+ *
+ * @param url - The request URL to mock
+ * @param options - Optional configuration for the mock request
+ * @param options.signal - AbortSignal used to cancel the request
+ * @param options.delayMs - Artificial delay in milliseconds before resolving (default: 2000)
+ * @param options.shouldFail - Whether the request should simulate a server error (default: false)
+ *
+ * @returns A Promise that resolves with a mock Response object or rejects with an AbortError
+ */
 export const mockFetch = (
   url: string,
   options?: {

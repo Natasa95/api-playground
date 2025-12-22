@@ -1,5 +1,5 @@
-import type { Stage } from "../../types/api";
-import Spinner from "./Spinner";
+import type { Stage } from "@app-types/api";
+import { Spinner } from "@ui-components";
 
 const PipelineIndicator: React.FC<{
   stage: Stage;
