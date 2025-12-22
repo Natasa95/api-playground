@@ -109,7 +109,6 @@ const RequestComposerForm: React.FC<RequestComposerFormProps> = ({ setResponseDa
 
     reset();
     setResponseData(null);
-    setRequestTimeout("");
   };
 
   // Change handler for HTTP method select
@@ -123,6 +122,13 @@ const RequestComposerForm: React.FC<RequestComposerFormProps> = ({ setResponseDa
     }
     
     setResponseData(null);
+  };
+
+  const formatTime = (totalSeconds: number): string => {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+  
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
   };
 
   return (
@@ -203,7 +209,7 @@ const RequestComposerForm: React.FC<RequestComposerFormProps> = ({ setResponseDa
         )}
         <ErrorMessage message={errorMessage.timeout} />
       </div>
-      {!!secondsLeft && isRequestInProgress && <span>{`⏳ Timeout in: ${secondsLeft}s`}</span>}
+      {!!secondsLeft && isRequestInProgress && <span>{`⏳ Timeout in: ${formatTime(secondsLeft)}`}</span>}
     </form>
   );
 };

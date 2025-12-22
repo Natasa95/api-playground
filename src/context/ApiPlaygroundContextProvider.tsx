@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ApiPlaygroundContext } from "@context/ApiPlaygroundContext";
-import type { CancellationReason, ResponseData, RunRequestArgs, Stage } from "@app-types/api";
+import type {
+  CancellationReason,
+  ResponseData,
+  RunRequestArgs,
+  Stage,
+} from "@app-types/api";
 import { useCountdownTimeout } from "@hooks/useCountdownTimeout";
+import { parseResponse } from "@utils/parseRespone";
 // import { mockFetch } from "@utils/mockFetch";
 
 type ApiPlaygroundContextProviderProps = {
@@ -59,7 +65,6 @@ const ApiPlaygroundContextProvider = ({ children }: ApiPlaygroundContextProvider
 
       setStage("SENDING");
 
-      // toggle between real network requests and a mocked API
       const responsePromise = fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
@@ -67,10 +72,11 @@ const ApiPlaygroundContextProvider = ({ children }: ApiPlaygroundContextProvider
         signal,
       });
 
+      // toggle between real network requests and a mocked API
       // const responsePromise = await mockFetch(url, {
       //   signal,
       //   delayMs: 3000,
-      //   shouldFail: false,
+      //   shouldFail: true,
       // });
 
       setStage("WAITING");
@@ -78,19 +84,7 @@ const ApiPlaygroundContextProvider = ({ children }: ApiPlaygroundContextProvider
       const response = await responsePromise;
       const end = performance.now();
 
-      const contentType = response.headers.get("content-type") ?? "";
-      const rawData = await response.text();
-
-      let formattedData = rawData;
-
-      if (contentType.includes("application/json") && rawData) {
-        try {
-          const json = JSON.parse(rawData);
-          formattedData = JSON.stringify(json, null, 2);
-        } catch {
-          formattedData = rawData;
-        }
-      }
+      const { data, contentType } = await parseResponse(response);
 
       if (!response.ok) {
         setStage("ERROR");
@@ -101,7 +95,8 @@ const ApiPlaygroundContextProvider = ({ children }: ApiPlaygroundContextProvider
       setStage("SUCCESS");
 
       const responseData: ResponseData = {
-        data: formattedData,
+        data,
+        contentType,
         status: response.status,
         statusText: response.statusText,
         responseTime: end - start,
